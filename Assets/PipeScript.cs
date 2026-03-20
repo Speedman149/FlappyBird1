@@ -4,6 +4,7 @@ public class PipeScript : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     public float ColumnSpeed = 5;
+    public float DeadZone = -15;
     void Start()
     {
         
@@ -13,5 +14,9 @@ public class PipeScript : MonoBehaviour
     void Update()
     {
         transform.position = transform.position + Vector3.left * ColumnSpeed * Time.deltaTime;
+        if(transform.position.x < DeadZone)
+        {
+            Destroy(gameObject);
+        }
     }
 }
