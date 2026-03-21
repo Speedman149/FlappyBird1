@@ -7,6 +7,8 @@ public class BirdScript : MonoBehaviour
     public float FlapStrength;
     public LogicScript logic;
     public bool isBirdAlive = true;
+    public bool isGameover = false;
+    public int offScreenAllowed = 11;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,14 +20,31 @@ public class BirdScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if ((Input.GetKeyDown(KeyCode.Space) == true) && (isBirdAlive == true))
+        if ((InputSystem.actions.FindAction("Jump").WasPressedThisFrame()) && (isBirdAlive == true))
         {
             myRigidBody.linearVelocity = Vector2.up * FlapStrength;
+            logic.playJumpSound();
+        }
+        if (transform.position.y > offScreenAllowed || transform.position.y < -offScreenAllowed) 
+        {
+            if (isGameover == false)
+            {
+                isGameover = true;
+
+                logic.gameOver();
+                isBirdAlive = false;
+            }
         }
     }
     public void OnCollisionEnter2D(Collision2D collision)
     {
+        
+      
+        
+            
         logic.gameOver();
         isBirdAlive = false;
+        
+        logic.playHitSound();
     }
 }
