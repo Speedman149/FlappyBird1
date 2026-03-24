@@ -48,7 +48,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   ColumnSpeed: 5
-  DeadZone: -15
+  DeadZone: -25
 --- !u!1 &6742813743857495256
 GameObject:
   m_ObjectHideFlags: 0
