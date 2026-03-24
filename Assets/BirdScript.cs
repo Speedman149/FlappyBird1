@@ -9,6 +9,8 @@ public class BirdScript : MonoBehaviour
     public bool isBirdAlive = true;
     public bool isGameover = false;
     public int offScreenAllowed = 11;
+    public InputActionReference jumpAction;
+    public Animator BirdFlip;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,10 +22,11 @@ public class BirdScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if ((InputSystem.actions.FindAction("Jump").WasPressedThisFrame()) && (isBirdAlive == true))
+        if ((jumpAction.action.WasPressedThisFrame()) && (isBirdAlive == true))
         {
             myRigidBody.linearVelocity = Vector2.up * FlapStrength;
             logic.playJumpSound();
+            BirdFlip.SetTrigger("Flap");
         }
         if (transform.position.y > offScreenAllowed || transform.position.y < -offScreenAllowed) 
         {
